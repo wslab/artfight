@@ -29,6 +29,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            padding: 20px; /* Added padding for better spacing */
         }
 
         #scene-image {
@@ -38,7 +39,7 @@
             border-radius: 10px;
             border: 3px solid #e94560;
             margin-bottom: 20px;
-            background-color: #0f3460; /* Placeholder color */
+            background-color: #0f3460;
         }
 
         #speech-bubble {
@@ -50,15 +51,18 @@
             max-width: 600px;
             text-align: center;
             font-size: 1.2rem;
-            margin-bottom: 30px;
+            margin-bottom: 40px; /* Increased margin to leave space for the pointer */
             box-shadow: 5px 5px 0px #e94560;
+            z-index: 2;
         }
 
         #speech-bubble::after {
             content: '';
             position: absolute;
-            bottom: -20px;
+            top: auto; /* Reset top */
+            bottom: -20px; /* Position at the bottom of bubble */
             left: 50%;
+            transform: translateX(-50%);
             border-width: 20px 20px 0;
             border-style: solid;
             border-color: white transparent transparent transparent;
@@ -95,8 +99,9 @@
 <body>
 
     <div id="game-container">
-        <img id="scene-image" src="" alt="Story Scene">
+        <!-- Moved speech bubble above the image -->
         <div id="speech-bubble"></div>
+        <img id="scene-image" src="" alt="Story Scene">
         <div id="options-container"></div>
     </div>
 
@@ -111,7 +116,7 @@
         const storyTree = {
             "start": {
                 text: "You wake up in a mysterious neon-lit forest. Two paths lie before you.",
-                image: "https://images.unsplash.com/photo-1502082553048-f009c973436d?auto=format&fit=crop&w=400&q=80",
+                image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=400&q=80",
                 options: [
                     { text: "Follow the glowing river", nextNodeId: "river" },
                     { text: "Climb the crystal mountain", nextNodeId: "mountain" }
